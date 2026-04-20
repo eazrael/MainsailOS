@@ -18,3 +18,5 @@ source /files/00-config
 ########################################
 
 #apt-mark unhold "${PKGS[@]}" > /dev/null 2>&1 || true
+
+fstrim -v / || true

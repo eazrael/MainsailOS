@@ -32,7 +32,15 @@ fi
 # Execute upgrade                      #
 ########################################
 
+# Armbian firmware is broken right now .. 
+# Unpacking armbian-firmware (26.2.1) over (25.11.0-trunk) ...
+# dpkg: error processing archive /tmp/apt-dpkg-install-xpkFLI/08-armbian-firmware_26.2.1_all.deb (--unpack):
+# unable to open '/lib/firmware/qcom/sm8550/ayn/odin2mini/a740_zap.mbn.dpkg-new': No such file or directory
+# and it gets removed later anyway...
+#apt-mark hold armbian-firmware
+apt-get -y remove armbian-firmware
 apt-get -y -o Dpkg::Options::="--force-confnew" upgrade
+#apt-mark unhold armbian-firmware
 
 ########################################
 # Cleanup                              #

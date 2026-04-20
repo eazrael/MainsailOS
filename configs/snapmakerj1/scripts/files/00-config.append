@@ -1,0 +1,6 @@
+export KLIPPER_REPO="https://gitea.evilazrael.net/eazrael/klipper.git"
+export KLIPPER_BRANCH=snapmakerj1
+export DIST_NAME=SnapmakerJ1
+
+#nice, but this breaks the OS
+#export BASE_USER=j1

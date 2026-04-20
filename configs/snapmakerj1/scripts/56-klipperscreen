@@ -1,0 +1,38 @@
+#!/bin/bash
+set -xe
+export LC_ALL=C
+
+########################################
+# Functions and Basic Configuration    #
+########################################
+
+# Load common functions and set up cleanup trap
+source /common.sh
+install_cleanup_trap
+
+# Load additional configuration (e.g., BASE_USER)
+source /files/00-config
+
+DEFAULT_REPO="https://github.com/KlipperScreen/KlipperScreen.git"
+DEFAULT_BRANCH=master
+
+KLIPPERSCREEN_REPO=${KLIPPERSCREEN_REPO:-$DEFAULT_REPO}
+KLIPPERSCREEN_BRANCH=${KLIPPERSCREEN_BRANCH:-$DEFAULT_BRANCH}
+
+export NETWORK=n
+export BACKEND=X
+export SERVICE=Y
+export START=0
+
+pushd /home/"${BASE_USER}" &> /dev/null || exit 1
+
+echo Cloning KlipperScreen Repo ${KLIPPERSCREEN_REPO} branch ${KLIPPERSCREEN_BRANCH} ..
+sudo -u "${BASE_USER}" git clone "${KLIPPERSCREEN_REPO}" KlipperScreen --branch "${KLIPPERSCREEN_BRANCH}"
+
+echo Running unattended KlipperScreen installation
+sudo -u "${BASE_USER}" "NETWORK=${NETWORK}" "BACKEND=${BACKEND}" "SERVICE=${SERVICE}" "START=${START}" ./KlipperScreen/scripts/KlipperScreen-install.sh
+
+
+popd &> /dev/null || exit 1
+
+# EOF 81-klipperscreen

@@ -1,0 +1,67 @@
+#!/bin/bash
+set -xe
+export LC_ALL=C
+
+########################################
+# Functions and Basic Configuration    #
+########################################
+
+# Load common functions and set up cleanup trap
+source /common.sh
+install_cleanup_trap
+
+# Load additional configuration (e.g., BASE_USER)
+source /files/00-config
+
+# non existing serial 
+systemctl_if_exists mask serial-getty@ttyS0.service
+
+namei -l $PWD
+
+
+# fix display orientation
+[ ! -d /usr/share/X11/xorg.conf.d/ ] || mkdir -p /usr/share/X11/xorg.conf.d
+cat > /usr/share/X11/xorg.conf.d/90-display.conf << 'EOF'
+Section "Monitor"
+    Identifier "None-1"
+    # This identifier would be the same as the name of the connector printed by xrandr
+    # for example  "DVI-I-1 connected primary" means that the identifier is "DVI-I-1"
+    # another example "Unknown19-1 connected primary" some GPIO screens identify as Unknown19
+
+    Option "Rotate" "left"
+    # Valid rotation options are normal,inverted,left,right
+
+    #Option "PreferredMode" "1920x1080"
+    # May be necessary if you are not getting your preferred resolution.
+EndSection
+
+Section "InputClass"
+    Identifier "Coordinate Transformation Matrix"
+    MatchIsTouchscreen "on"
+    MatchDevicePath "/dev/input/event*"
+    MatchDriver "libinput"
+    Option "CalibrationMatrix" "0 -1 1  1 0 0  0 0 1"
+EndSection
+EOF
+
+# copy openocd configs
+
+
+# Setup printer_data
+ln -s /home/"${BASE_USER}"/klipper/config/printer-snapmaker-j1-hardware.cfg /home/"${BASE_USER}"/printer_data/config/hardware.cfg
+ln -s /home/"${BASE_USER}"/klipper/config/printer-snapmaker-j1-macros.cfg /home/"${BASE_USER}"/printer_data/config/macros.cfg
+cp /home/"${BASE_USER}"/klipper/config/printer-snapmaker-j1-printer.cfg /home/"${BASE_USER}"/printer_data/config/printer.cfg
+
+# Prepare OpenOCD 
+cp -r /files/openocd /home/"${BASE_USER}"/
+chown -h "${BASE_USER}:${BASE_USER}" /home/"${BASE_USER}"/printer_data/config/*.cfg
+
+
+# prepare the firmware
+pushd "/home/${BASE_USER}/klipper" &> /dev/null || exit 1
+sudo -u "${BASE_USER}" cp snapmakerj1.config .config
+sudo -u "${BASE_USER}" make olddefconfig
+sudo -u "${BASE_USER}" make
+popd &> /dev/null || exit 1
+
+# EOF 80-snapmakerj1

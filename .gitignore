@@ -17,3 +17,7 @@ src/build.log
 # Ignore Clankers
 .pi
 .claude
+.vscode-ctags
+
+build_*/**
+*.img.*

@@ -1,0 +1,5 @@
+# dirty cleanup
+#Not needed on snapmakerj1
+apt autoremove -y python3-opencv
+
+#EOF
