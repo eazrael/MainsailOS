@@ -1,4 +1,4 @@
-export KLIPPER_REPO="https://gitea.evilazrael.net/eazrael/klipper.git"
+export KLIPPER_REPO="https://github.com/eazrael/klipper.git"
 export KLIPPER_BRANCH=snapmakerj1
 export DIST_NAME=SnapmakerJ1
 
