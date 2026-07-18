@@ -57,7 +57,8 @@ chown -h "${BASE_USER}:${BASE_USER}" /home/"${BASE_USER}"/printer_data/config/*.
 # Add edl bootloader
 mkdir /home/"${BASE_USER}"/edl
 cp /files/{boot-edl.sh,lk2nd-edl.img} /home/"${BASE_USER}"/edl
-chown -h root:root /home/"${BASE_USER}"/edl
+chown -R root:root /home/"${BASE_USER}"/edl
+chmod 700 /home/"${BASE_USER}"/edl/boot-edl.sh
 
 # prepare the firmware
 pushd "/home/${BASE_USER}/klipper" &> /dev/null || exit 1
