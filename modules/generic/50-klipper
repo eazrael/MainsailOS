@@ -13,8 +13,6 @@ install_cleanup_trap
 # Load additional configuration (e.g., BASE_USER)
 source /files/00-config
 
-set
-
 ########################################
 # Configuration                        #
 ########################################

@@ -20,7 +20,7 @@ namei -l $PWD
 
 
 # fix display orientation
-[ ! -d /usr/share/X11/xorg.conf.d/ ] || mkdir -p /usr/share/X11/xorg.conf.d
+mkdir -p /usr/share/X11/xorg.conf.d
 cat > /usr/share/X11/xorg.conf.d/90-display.conf << 'EOF'
 Section "Monitor"
     Identifier "None-1"
@@ -44,18 +44,20 @@ Section "InputClass"
 EndSection
 EOF
 
-# copy openocd configs
-
-
 # Setup printer_data
 ln -s /home/"${BASE_USER}"/klipper/config/printer-snapmaker-j1-hardware.cfg /home/"${BASE_USER}"/printer_data/config/hardware.cfg
 ln -s /home/"${BASE_USER}"/klipper/config/printer-snapmaker-j1-macros.cfg /home/"${BASE_USER}"/printer_data/config/macros.cfg
 cp /home/"${BASE_USER}"/klipper/config/printer-snapmaker-j1-printer.cfg /home/"${BASE_USER}"/printer_data/config/printer.cfg
 
-# Prepare OpenOCD 
+# Prepare OpenOCD
 cp -r /files/openocd /home/"${BASE_USER}"/
+chown -R "${BASE_USER}:${BASE_USER}" /home/"${BASE_USER}"/openocd
 chown -h "${BASE_USER}:${BASE_USER}" /home/"${BASE_USER}"/printer_data/config/*.cfg
 
+# Add edl bootloader
+mkdir /home/"${BASE_USER}"/edl
+cp /files/{boot-edl.sh,lk2nd-edl.img} /home/"${BASE_USER}"/edl
+chown -h root:root /home/"${BASE_USER}"/edl
 
 # prepare the firmware
 pushd "/home/${BASE_USER}/klipper" &> /dev/null || exit 1
