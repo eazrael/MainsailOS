@@ -67,4 +67,8 @@ sudo -u "${BASE_USER}" make olddefconfig
 sudo -u "${BASE_USER}" make
 popd &> /dev/null || exit 1
 
+# Add IDEX support to KlipperScreen
+cp /files/KlipperScreen.conf  /home/"${BASE_USER}"/printer_data/config/
+
+
 # EOF 80-snapmakerj1
