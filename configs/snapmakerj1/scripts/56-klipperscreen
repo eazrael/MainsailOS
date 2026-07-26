@@ -29,6 +29,9 @@ pushd /home/"${BASE_USER}" &> /dev/null || exit 1
 echo Cloning KlipperScreen Repo ${KLIPPERSCREEN_REPO} branch ${KLIPPERSCREEN_BRANCH} ..
 sudo -u "${BASE_USER}" git clone "${KLIPPERSCREEN_REPO}" KlipperScreen --branch "${KLIPPERSCREEN_BRANCH}"
 
+echo Applying network IP header patch
+sudo -u "${BASE_USER}" patch -d KlipperScreen -p1 < /files/klipperscreen-network-ip-header.patch
+
 echo Running unattended KlipperScreen installation
 sudo -u "${BASE_USER}" "NETWORK=${NETWORK}" "BACKEND=${BACKEND}" "SERVICE=${SERVICE}" "START=${START}" ./KlipperScreen/scripts/KlipperScreen-install.sh
 

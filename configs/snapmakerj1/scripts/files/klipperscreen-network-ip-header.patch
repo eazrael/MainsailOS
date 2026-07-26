@@ -1,0 +1,13 @@
+diff --git a/panels/network.py b/panels/network.py
+index c020c761..e00840da 100644
+--- a/panels/network.py
++++ b/panels/network.py
+@@ -119,7 +119,7 @@ class Panel(ScreenPanel):
+ 
+         self.labels["networkinfo"] = Gtk.Label()
+ 
+-        if has_selector:
++        if has_selector or primary_is_wifi:
+             self.labels["main_box"].pack_start(sbox, False, False, 5)
+ 
+         if self.sdbus_nm.wifi and primary_is_wifi:
